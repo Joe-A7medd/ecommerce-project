@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user
+  namespace: ecommerce
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: user}
+  template:
+    metadata:
+      labels: {app: user}
+    spec:
+      containers:
+        - name: user
+          image: yousefzz/nova-ecommerce:user-v1
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          env:
+            - name: POSTGRES_USER
+              valueFrom: {secretKeyRef: {name: ecommerce-secrets, key: POSTGRES_USER}}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: ecommerce-secrets, key: POSTGRES_PASSWORD}}
+            - name: POSTGRES_DB
+              valueFrom: {secretKeyRef: {name: ecommerce-secrets, key: POSTGRES_DB}}
+            - name: DATABASE_URL
+              value: postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@database:5432/$(POSTGRES_DB)
+            - name: JWT_SECRET
+              valueFrom: {secretKeyRef: {name: ecommerce-secrets, key: JWT_SECRET}}
+          readinessProbe:
+            httpGet: {path: /, port: 8000}
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 5
+          livenessProbe:
+            httpGet: {path: /, port: 8000}
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user
+  namespace: ecommerce
+spec:
+  selector: {app: user}
+  ports:
+    - name: internal
+      port: 8000
+      targetPort: 8000
+    - name: frontend
+      port: 8005
+      targetPort: 8000
+  type: LoadBalancer
+
