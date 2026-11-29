@@ -13,9 +13,16 @@ spec:
     spec:
       containers:
         - name: order
-          image:  yousefzz/nova-ecommerce:order-v1
+          image: yousefzz/nova-ecommerce:order-v1
           imagePullPolicy: IfNotPresent
           ports: [{containerPort: 8000}]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
           env:
             - name: POSTGRES_USER
               valueFrom: {secretKeyRef: {name: ecommerce-secrets, key: POSTGRES_USER}}
@@ -54,4 +61,3 @@ spec:
       port: 8002
       targetPort: 8000
   type: LoadBalancer
-
