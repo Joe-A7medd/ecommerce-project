@@ -16,6 +16,13 @@ spec:
           image: yousefzz/nova-ecommerce:search-v1
           imagePullPolicy: IfNotPresent
           ports: [{containerPort: 8000}]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
           env:
             - name: PRODUCT_SERVICE_URL
               value: http://product:8000
@@ -44,4 +51,3 @@ spec:
       port: 8003
       targetPort: 8000
   type: LoadBalancer
-
