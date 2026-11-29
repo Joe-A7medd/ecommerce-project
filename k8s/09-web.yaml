@@ -16,6 +16,13 @@ spec:
           image: yousefzz/nova-ecommerce:web-v1
           imagePullPolicy: IfNotPresent
           ports: [{containerPort: 80}]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
           readinessProbe:
             httpGet: {path: /, port: 80}
             periodSeconds: 30
@@ -38,4 +45,3 @@ spec:
       port: 8080
       targetPort: 80
   type: LoadBalancer
-
