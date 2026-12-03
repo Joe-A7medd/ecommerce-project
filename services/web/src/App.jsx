@@ -3,10 +3,10 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
 const API = {
-  user: 'http://localhost:8005',
-  order: 'http://localhost:8002',
-  payment: 'http://localhost:8004',
-  search: 'http://localhost:8003'
+  user: '/api/user',
+  order: '/api/order',
+  payment: '/api/payment',
+  search: '/api/search'
 }
 
 const productDetails = {

@@ -4,6 +4,8 @@ metadata:
   name: ecommerce
   namespace: ecommerce
   annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
     nginx.ingress.kubernetes.io/proxy-body-size: 10m
     nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
 spec:
@@ -11,36 +13,36 @@ spec:
   rules:
     - http:
         paths:
-          - path: /api/user
-            pathType: Prefix
+          - path: /api/user(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: user
                 port:
                   number: 8000
-          - path: /api/product
-            pathType: Prefix
+          - path: /api/product(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: product
                 port:
                   number: 8000
-          - path: /api/order
-            pathType: Prefix
+          - path: /api/order(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: order
                 port:
                   number: 8000
-          - path: /api/payment
-            pathType: Prefix
+          - path: /api/payment(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: payment
                 port:
                   number: 8000
-          - path: /api/search
-            pathType: Prefix
+          - path: /api/search(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: search
